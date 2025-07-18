@@ -23,7 +23,7 @@ body {
 }
 
 .top-bar {
-  background: #083a6e;
+  background: #FBDDA9;
   color: white;
   padding: 5px 20px;
   display: flex;
@@ -87,18 +87,19 @@ body {
 }
 
 .btn-outline {
-  background: #083a6e;
-  color: #fff;
+  background: #ffffff;
+  color: #000000;
   border: none;
   padding: 10px 20px;
-  border-radius: 6px;
+  border-radius: 20px;
+   border: 2px solid black;
   cursor: pointer;
   font-size: 1rem;
   transition: background-color 0.3s ease;
 }
 
 .btn-outline:hover {
-  background: #062a4e;
+  background: #D98C03;
 }
 
 /* Footer */
@@ -112,7 +113,7 @@ body {
 }
 
 .footer-overlay {
-  background-color: rgba(8, 58, 110, 0.85); /* Slightly more opaque for readability */
+  background-color: rgba(0, 0, 0, 1); /* Slightly more opaque for readability */
   padding: 60px 20px 20px;
 }
 

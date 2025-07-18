@@ -117,12 +117,12 @@
     font-size: 2.4rem;
     margin-bottom: 30px;
     font-weight: bold;
-    color: #333;
+    color: #D98C03;
 }
 
 /* UPDATED: This is the BLUE BOX that holds the features */
 #why-choose-us .features-container {
-    background-color: #3b596d;
+    background-color: #E29A25;
     padding: 50px 0; /* Vertical padding only */
     width: 100%; /* Ensure it takes full width */
     /* border-radius is removed to make it a sharp rectangle */
@@ -179,7 +179,7 @@
 
 #why-choose-us .icon-circle i {
     font-size: 50px;
-    color: #3b596d;
+    color: #E29A25;
     transition: font-size 0.3s ease;
 }
 
@@ -265,7 +265,7 @@
   border-radius: 16px;
   text-align: left;
   color: #ffffff;
-  background: #506478;
+  background: #E29A25;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
@@ -273,7 +273,9 @@
 .stat-box:hover {
   transform: translateY(-8px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-  background-color: #083a6e;
+  background-color: #ffffff;
+  color: #E29A25;
+   border: 2px solid #E29A25;
 }
 
 .stat-box .counter {
@@ -308,7 +310,7 @@
 .services h2, .connect-form h2 {
   text-align: center;
   font-size: 32px;
-  color: #083a6e;
+  color: #E29A25;
   font-weight: 700;
   margin-bottom: 40px;
 }
@@ -361,7 +363,7 @@
 
 .service-card h4 {
   font-size: 18px;
-  color: #00345d;
+  color: #000000;
   margin: 0 0 10px 0;
 }
 
@@ -379,13 +381,15 @@
   padding: 8px 16px;
   font-size: 13px;
   border-radius: 20px;
-  background-color: #083a6e;
+  background-color: #E29A25;
   color: white;
   transition: background-color 0.3s ease;
 }
 
 .btn-small:hover {
-  background-color: #062a4e;
+  background-color: #ffffff;
+  color: #E29A25;
+  border: 2px solid #E29A25;
 }
 
 .carousel-dots {
@@ -400,7 +404,7 @@
 }
 
 .carousel-dots .dot.active {
-  background: #083a6e;
+  background: #E29A25;
 }
 
 /* Quick Connect Section */
@@ -454,7 +458,7 @@
 
 .connect-form button {
   width: 100%;
-  background-color: #083a6e;
+  background-color: #E29A25;
   color: white;
   border: none;
   padding: 15px;
@@ -465,8 +469,9 @@
 }
 
 .connect-form button:hover {
-  background-color: #062a4e;
-}
+  background-color: #ffffff;
+  color: #E29A25;
+  border: 2px solid #E29A25;
 
 
 /* --- Responsive Tablet Styles --- */
@@ -530,3 +535,6 @@
     padding: 30px 20px;
   }
 }
+
+/*----------------------------------------8-----------------*/
+
