@@ -177,3 +177,58 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener('resize', () => updateCarousel(false));
   }
 });
+
+
+
+
+/*----------------why us section--------------------*/
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    
+    // Select the section to observe
+    const sectionToObserve = document.querySelector('#wcu-section');
+    if (!sectionToObserve) return;
+
+    // --- Counter Animation Function ---
+    const startCounterAnimation = (entries, observer) => {
+        entries.forEach(entry => {
+            // Check if the section is intersecting (visible)
+            if (entry.isIntersecting) {
+                const numberElements = document.querySelectorAll('.wcu-card__number');
+                
+                numberElements.forEach(numEl => {
+                    const target = +numEl.getAttribute('data-target');
+                    const duration = 2000; // Animation duration in milliseconds
+                    let current = 0;
+                    const increment = target / (duration / 16); // ~60 frames per second
+
+                    const updateCount = () => {
+                        current += increment;
+                        if (current < target) {
+                            numEl.innerText = `${Math.ceil(current)}+`;
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            numEl.innerText = `${target}+`;
+                        }
+                    };
+                    
+                    updateCount();
+                });
+                
+                // Stop observing after the animation has run once
+                observer.unobserve(sectionToObserve);
+            }
+        });
+    };
+
+    // --- Intersection Observer Setup ---
+    const observerOptions = {
+        root: null, // observes intersections relative to the viewport
+        threshold: 0.1 // trigger when 10% of the element is visible
+    };
+
+    const observer = new IntersectionObserver(startCounterAnimation, observerOptions);
+    observer.observe(sectionToObserve);
+
+});
