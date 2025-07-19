@@ -14,10 +14,10 @@ body {
 }
 
 .services-hero {
-    background-image: url('Our service images/Our product Img/services.jpg');
+    background-image: url('Our service images/services_Bg image.webp');
     background-size: cover;
     background-position: center;
-    height: 400px;
+    height: 500px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -56,116 +56,204 @@ body {
 }
 
 /*------------------- Our Product Section -------------------*/
+a {
+  text-decoration: none;
+}
 
 
+/* Main Content Container */
+#main-content {
+    width: 100%;
+    overflow-x: hidden; /* Prevents horizontal scroll */
+}
 
-/* --- Main Content Layout --- */
-#page-content-ag1 {
+/* General Section Styling */
+.product-grid-section {
+    padding: 60px 20px;
+}
+
+.container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 40px 20px; /* Add padding for spacing */
+    display: grid;
+    /* Responsive grid: 1 column on small screens, up to 3 on larger ones */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
 }
 
-/* --- Introduction Section --- */
-.intro-section {
-    text-align: center;
-    margin-bottom: 50px;
+/* Generic Card Title and Description */
+.card-title {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #000;
 }
 
-.intro-heading {
-    font-size: 2.5rem;
-    color: #D98C03;
-    font-weight: 600;
-    margin-bottom: 15px;
-}
-
-.intro-paragraph {
-    max-width: 750px;
-    margin: 0 auto;
-    color: #555;
+.card-description {
     font-size: 1rem;
-    /* Adds a slight delay to the paragraph animation */
-    transition-delay: 0.2s;
-    text-align: justify;
+    color: #555;
+    flex-grow: 1; /* Pushes button to the bottom in product-card */
+    margin-top: 0px;
 }
 
-/* --- Gallery Section --- */
-.gallery-container {
+/* --- Section 1: Service Cards --- */
+.service-card {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.service-icon-wrapper {
+    background-color: #fff0d4;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
     display: flex;
     justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap; /* Allows cards to stack on smaller screens */
+    align-items: center;
+    margin: 0 auto;
 }
 
-.gallery-card {
-    background-color: var(--light-gray-bg);
-    border-radius: 12px;
-    overflow: hidden; /* Ensures the image respects the border-radius */
-    box-shadow: var(--card-shadow);
+.service-icon-wrapper img {
+    width: 70px;
+    height: 70px;
+}
+
+/* --- Section 2: Product Cards --- */
+.product-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Ensures image border-radius works */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+  width: 100%;
+    height: 255px; /* Increased from 200px */
+    object-fit: cover;
+    transition: height 0.3s ease;
+    margin-bottom: -35px; 
+}
+
+.product-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Ensures the content div takes up available space */
+}
+
+.enquire-btn {
+    display: inline-block;
+    background-color: #e9c46a;
+    color: #333;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
     text-align: center;
-    flex-basis: 320px; /* Base width for each card */
-    flex-grow: 1; /* Allows cards to grow and fill space */
-    max-width: 350px;
+    margin-top: 7px;
+    transition: background-color 0.3s ease;
 }
 
-.gallery-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover; /* Ensures images are well-proportioned */
-    display: block;
+.enquire-btn:hover {
+    background-color: #f4a261;
 }
 
-.card-caption {
-    padding: 20px;
-    font-weight: 600;
-    font-size: 1.1rem;
-}
-
-/* --- ✨ NEW: Animation Styles ✨ --- */
-
-/* Initial state for all elements that will be animated */
-.intro-heading,
-.intro-paragraph,
-.gallery-card {
+/* Animation class to be added by JS */
+.fade-in {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(20px);
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
-/* Final state: triggered by JS by adding the '.visible' class */
-.intro-heading.visible,
-.intro-paragraph.visible,
-.gallery-card.visible {
+.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-
-/* --- Responsive Design --- */
 @media (max-width: 768px) {
-    .intro-heading {
-        font-size: 2rem;
+
+    /* --- General Adjustments --- */
+    .product-grid-section {
+        padding: 40px 15px;
     }
 
-    #page-content-ag1 {
-        padding: 30px 15px;
+    .container {
+        gap: 20px;
+    }
+
+    .card-title {
+        font-size: .80rem;
+    }
+
+    .card-description {
+        font-size: 0.7rem;
+    }
+
+    /* --- Service Card Adjustments (Top Section) --- */
+    #services-section .service-card {
+        padding: 20px;
+    }
+
+    #services-section .service-icon-wrapper {
+        width: 80px;
+        height: 80px;
+    }
+
+    #services-section .service-icon-wrapper img {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* --- Product Card Adjustments (Bottom Section) --- */
+    #tanker-section .container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
     }
     
-    .gallery-container {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .gallery-card {
-        flex-basis: 100%; /* Makes cards take full width */
-        max-width: 400px; /* Caps width on tablet-sized screens */
+    #tanker-section .product-image {
+        height: 160px;
     }
 
+    #tanker-section .product-content {
+        padding: 15px;
+    }
 
+    #tanker-section .enquire-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
 
-
-
-
+/*
+=====================================================
+ EXTRA SMALL SCREENS (Screens < 420px)
+=====================================================
+*/
+@media (max-width: 420px) {
+    /* On very small screens, make tanker cards one column for readability */
+    #tanker-section .container {
+        grid-template-columns: 1fr;
+    }
+}
 /*-----------------------------------------*/
 
 .our-product {

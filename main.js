@@ -239,43 +239,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-// Wait for the DOM to be fully loaded before running the script
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
+    // Select all cards that should have the fade-in animation
+    const animatedCards = document.querySelectorAll('.service-card, .product-card');
+
+    // Add the initial animation class to hide them
+    animatedCards.forEach(card => {
+        card.classList.add('fade-in');
+    });
 
     /**
-     * Adds a "fade-in on scroll" effect to elements.
-     * Uses the Intersection Observer API for performance.
+     * Intersection Observer to add 'is-visible' class when an element enters the viewport.
+     * This triggers the fade-in animation defined in the CSS.
      */
-
-    // ✨ UPDATED: Select all elements we want to animate
-    const animatedElements = document.querySelectorAll('.intro-heading, .intro-paragraph, .gallery-card');
-
-    // Configuration for the observer remains the same
-    const observerOptions = {
-        root: null, // observes intersections relative to the viewport
-        rootMargin: '0px',
-        threshold: 0.1 // Triggers when 10% of the element is visible
-    };
-
-    // Callback function to execute when an element is intersecting
-    const observerCallback = (entries, observer) => {
+    const observer = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
-            // If the element is visible
+            // If the element is in view
             if (entry.isIntersecting) {
-                // Add the 'visible' class to trigger the CSS animation
-                entry.target.classList.add('visible');
-                // Stop observing the element after it has become visible
+                entry.target.classList.add('is-visible');
+                // Stop observing the element once it's visible to save resources
                 observer.unobserve(entry.target);
             }
         });
-    };
-
-    // Create a new Intersection Observer
-    const elementObserver = new IntersectionObserver(observerCallback, observerOptions);
-
-    // ✨ UPDATED: Observe each of the selected animated elements
-    animatedElements.forEach(el => {
-        elementObserver.observe(el);
+    }, {
+        root: null, // observes intersections relative to the viewport
+        threshold: 0.1 // triggers when 10% of the element is visible
     });
 
+    // Start observing each card
+    animatedCards.forEach(card => {
+        observer.observe(card);
+    });
 });
