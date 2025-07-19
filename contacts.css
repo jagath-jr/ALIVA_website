@@ -36,16 +36,17 @@ header h1 {
 }
 
 .contact-info .card {
-  background-color: #EEC481;
-  color: #000000;
+  background-color: #E29A25;
+  color: #fdfdfd;
   padding: 1rem;
   border-radius: 12px;
+  border: 2px solid #E29A25;
   width: 30%;
   text-align: center;
 }.contact-info .card:hover{
   transform: translateY(-5px);
-  box-shadow: 0 4px 8px rgba(234, 228, 228, 0.628); background-color: #EEC481;
-  color: #fcfcfc;
+  box-shadow: 0 4px 8px rgba(234, 228, 228, 0.628); background-color: #ffffff;
+  color: #000000;
 }
 .contact-info .card img {
   width: 32px;
@@ -313,7 +314,7 @@ textarea::placeholder {
 }
 
 .banner h2 {
-    color: #EEC481;
+    color:#E29A25;
     font-family: 'Poppins', sans-serif;
     font-size: 4rem;
     font-weight: 600;
