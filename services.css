@@ -444,3 +444,49 @@ gap: 30px;
         border-radius: 12px;
     }
 }
+
+
+/*------------------------------------------*/
+
+/*
+=====================================================
+ SCROLL TO TOP BUTTON
+=====================================================
+*/
+#scrollTopBtn {
+    position: fixed;
+    bottom: 88px;
+    right: 25px;
+    z-index: 100; /* Ensure it's on top */
+    border: none;
+    outline: none;
+    background-color: #e9c46a;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.4s, transform 0.4s, background-color 0.3s;
+    
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+}
+
+#scrollTopBtn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#scrollTopBtn:hover {
+    background-color: #f4a261;
+}
+
+#scrollTopBtn svg {
+    width: 24px;
+    height: 24px;
+    fill: #333;
+}

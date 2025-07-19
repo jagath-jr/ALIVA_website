@@ -271,3 +271,57 @@ document.addEventListener("DOMContentLoaded", () => {
         observer.observe(card);
     });
 });
+
+
+
+/*------------------------------------------*/
+/*------------------------------------------*/
+
+document.addEventListener("DOMContentLoaded", () => {
+    
+    // --- Card Fade-In Animation Logic ---
+    const animatedCards = document.querySelectorAll('.service-card, .product-card');
+
+    if (animatedCards.length > 0) {
+        animatedCards.forEach(card => {
+            card.classList.add('fade-in');
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        animatedCards.forEach(card => {
+            observer.observe(card);
+        });
+    }
+
+    // --- Scroll to Top Button Logic ---
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+    if (scrollTopBtn) {
+        // Show or hide the button based on scroll position
+        window.onscroll = () => {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        };
+
+        // Scroll smoothly to the top when the button is clicked
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+});
