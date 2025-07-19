@@ -14,7 +14,7 @@ body {
 
 /* Hero Section */
 .services-hero {
-    background-image: url('images/frameless.png');
+    background-image: url('images/HOME_IMG_BG_section_2.webp');
     background-size: cover;
     background-position: center;
     height: 400px;
@@ -24,7 +24,7 @@ body {
 }
 
 .banner {
-    background-color: rgba(1, 44, 96, 0.85);
+    
     width: 100%;
     padding: 25px 20px;
     text-align: center;
@@ -36,7 +36,11 @@ body {
     font-size: 3rem;
     font-weight: 600;
 }
-
+.banner p {
+    color: #e0e0e0;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
 /* About Description Section */
 .about-description {
     padding: 40px 60px;
@@ -74,7 +78,7 @@ body {
 .left-content h1 {
     font-size: 2.5rem;
     margin-bottom: 20px;
-    color: #0c2340;
+    color: #000000;
 }
 
 .list {
@@ -102,9 +106,9 @@ body {
 .toggle-buttons button {
     padding: 12px 25px;
     margin-right: 10px;
-    border: 1px solid #083a6e;
+    border: 1px solid #E29A25BA;
     background-color: transparent;
-    color: #083a6e;
+    color: #E29A25BA;
     cursor: pointer;
     border-radius: 5px;
     font-weight: bold;
@@ -114,7 +118,7 @@ body {
 
 .toggle-buttons button:hover,
 .toggle-buttons button.active {
-    background-color: #083a6e;
+    background-color: #E29A25BA;
     color: white;
 }
 
@@ -140,7 +144,7 @@ body {
     border-radius: 12px;
     text-align: left;
     color: #ffffff;
-    background: #506478;
+    background: #EEC481;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -182,7 +186,7 @@ body {
 
 .offer-section h2 {
     font-size: 2.2rem;
-    color: #003366;
+    color: #EEC481;
     margin-bottom: 15px;
 }
 
@@ -200,12 +204,13 @@ body {
 }
 
 .offer-card {
-    background: #003366;
-    color: white;
+    background: #ffffff;
+    color: rgb(0, 0, 0);
     flex: 1 1 250px;
     max-width: 280px;
     padding: 30px;
     border-radius: 8px;
+    border: 2px solid #EEC481;
     display: flex;
     align-items: center;
     gap: 20px;
@@ -217,8 +222,8 @@ body {
 }
 
 .offer-card-icon {
-    background: white;
-    color: #003366;
+    background: #EEC481;
+    color: #feffff;
     width: 50px;
     height: 50px;
     border-radius: 50%;
