@@ -14,7 +14,7 @@ body {
 }
 
 .services-hero {
-    background-image: url('Our service images/services_Bg image.webp');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('Our service images/services_Bg image.webp');
     background-size: cover;
     background-position: center;
     height: 500px;
