@@ -1,524 +1,255 @@
-/* Hero Slider */
+/* =============================================
+   Hero Slider Styles
+   ============================================= */
 .hero-slider {
-  position: relative;
-  height: calc(100vh - 93px); /* Full viewport height minus header */
-  overflow: hidden;
-  background-color: #333; /* Fallback for slow-loading images */
+    position: relative;
+    height: calc(100vh - 93px);
+    overflow: hidden;
+    background-color: #333;
 }
 
 .slide {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 1.5s ease-in-out;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
 }
 
 .slide.active {
-  opacity: 1;
-  z-index: 1;
+    opacity: 1;
+    z-index: 1;
 }
 
 .slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.6);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
 }
 
 .caption-container {
-  position: absolute;
-  top: 50%;
-  left: 8%;
-  transform: translateY(-50%);
-  z-index: 2;
-  color: white;
-  max-width: 50%;
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    z-index: 2;
+    color: white;
+    max-width: 50%;
 }
 
-.caption, .sub-caption {
-  opacity: 0;
-  white-space: normal;
+.caption,
+.sub-caption {
+    opacity: 0;
+    white-space: normal;
 }
 
 .caption {
-  font-size: clamp(2rem, 4vw, 3.5rem); /* Responsive font size */
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 15px;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 15px;
 }
 
 .sub-caption {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.6;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.6;
 }
 
 .slider-dots {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 12px;
-  z-index: 10;
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
 }
 
 .dot {
-  width: 12px;
-  height: 12px;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background 0.3s ease;
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s ease;
 }
 
 .dot.active {
-  background: #fff;
+    background: #fff;
 }
 
-/* Animations for Captions */
-.slide.active .caption { animation: caption-in 1s ease 0.3s forwards; }
-.slide.active .sub-caption { animation: subcaption-in 1s ease 0.6s forwards; }
+/* --- Caption Animations --- */
+.slide.active .caption {
+    animation: caption-in 1s ease 0.3s forwards;
+}
+
+.slide.active .sub-caption {
+    animation: subcaption-in 1s ease 0.6s forwards;
+}
 
 @keyframes caption-in {
-  from { opacity: 0; transform: translateX(-50px); }
-  to { opacity: 1; transform: translateX(0); }
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 @keyframes subcaption-in {
-  from { opacity: 0; transform: translateY(50px); }
-  to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
-/*-------------------------------------------*/
 
 
-
-/* ====================================================== */
-/* Styling for the "Why Choose Us" Section */
-/* ====================================================== */
-
-/* === Why Choose Us Section === */
+/* =============================================
+   "Why Choose Us" Section - Implementation 1 (Diamonds)
+   ============================================= */
 #wcu-section {
     padding: 60px 20px;
     text-align: center;
 }
 
-.wcu-section__title {
+.wcu-title {
     font-size: 2.5rem;
-    color: #d9822b; /* Orange color from the image */
+    color: #e69500;
     margin-bottom: 40px;
     font-weight: bold;
 }
 
-.wcu-section__container {
-    display: flex;
-    max-width: 1200px;
-    margin: 0 auto;
-    /* Placeholder background image */
-    background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzOTAwOTZ8MHwxfGFsbHx8fHx8fHx8fDE3MjEyOTAyNDB8&ixlib=rb-4.0.3&q=80&w=1080');
+#wcu-container {
+    background: url('images/HOME_IMG_BG_section_2.webp') no-repeat center center;
     background-size: cover;
-    background-position: center;
+    padding: 50px 0;
     position: relative;
 }
 
-.wcu-section__card {
-    flex: 1; /* Each card takes equal space */
-    padding: 40px 20px;
-    color: #fff;
-    background-color: rgba(217, 130, 43, 0.85); /* Semi-transparent orange overlay */
+#wcu-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 254, 203, 0.7);
+    z-index: 1;
+}
+
+.wcu-features-grid {
+    position: relative;
+    z-index: 2;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    transition: background-color 0.3s ease;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.wcu-section__card:hover {
-    background-color: rgba(217, 130, 43, 0.95); /* Darken on hover */
+.wcu-feature-item {
+    width: 200px;
+    height: 200px;
+    background-color: #e69500;
+    transform: rotate(45deg);
+    margin: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    opacity: 0;
+    transform: translateY(30px);
 }
 
-/* --- Angled Shapes with clip-path --- */
-.wcu-section__card:nth-child(1) {
-    clip-path: polygon(0 0, 90% 0, 100% 100%, 0% 100%);
-}
-.wcu-section__card:not(:first-child) {
-    /* Overlap cards slightly to hide seams from anti-aliasing */
-    margin-left: -5%; 
-    clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
-}
-.wcu-section__card:last-child {
-    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+.wcu-feature-item.visible {
+    opacity: 1;
+    transform: translateY(0) rotate(45deg);
 }
 
-
-/* --- Card Content --- */
-.wcu-card__icon {
-    width: 50px;
-    height: 50px;
-    margin-bottom: 15px;
-    stroke: #ffffff;
-    stroke-width: 1;
-}
-
-.wcu-card__number {
-    font-size: 3rem;
-    font-weight: bold;
-    margin: 0;
-}
-
-.wcu-card__label {
-    font-size: 1.1rem;
-    margin: 5px 0 0;
-}
-
-/* === Responsive Design === */
-
-/* For Tablets and smaller desktops */
-@media (max-width: 992px) {
-    .wcu-section__title {
-        font-size: 2.2rem;
-    }
-    .wcu-card__number {
-        font-size: 2.5rem;
-    }
-    .wcu-card__label {
-        font-size: 1rem;
-    }
-}
-
-
-/* For Mobile Phones */
-@media (max-width: 768px) {
-    .wcu-section__container {
-        flex-direction: column; /* Stack cards vertically */
-    }
-
-    .wcu-section__card,
-    .wcu-section__card:nth-child(1),
-    .wcu-section__card:not(:first-child),
-    .wcu-section__card:last-child {
-        /* Reset clip-path and margin for vertical layout */
-        clip-path: none;
-        margin-left: 0;
-        margin-bottom: 10px; /* Add space between stacked cards */
-        width: 100%; /* Ensure full width */
-    }
-
-    .wcu-section__card:last-child {
-        margin-bottom: 0;
-    }
-}
-
-
-
-
-
-
-
-/*-----------------------------------------------*/
-
-/* Stats Section */
-.stats {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  padding: 60px 20px;
-  flex-wrap: wrap;
-  background-color: #f8f9fa;
-  margin-top: -76px;
-}
-
-.stat-box {
-  flex: 1 1 300px;
-  max-width: 350px;
-  padding: 25px;
-  border-radius: 16px;
-  text-align: left;
-  color: #ffffff;
-  background: #E29A25;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-}
-
-.stat-box:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-  background-color: #ffffff;
-  color: #E29A25;
-   border: 2px solid #E29A25;
-}
-
-.stat-box .counter {
-  font-size: 48px;
-  font-weight: 700;
-}
-
-.plus-sign {
-  font-size: 2rem;
-  font-weight: bold;
-  vertical-align: super;
-  margin-left: 2px;
-}
-
-.stat-box h4 {
-  font-size: 18px;
-  margin: 10px 0 10px;
-  font-weight: 600;
-}
-
-.stat-box p {
-  font-size: 14px;
-  line-height: 1.6;
-  opacity: 0.9;
-}
-
-/* Services Section */
-.services {
-  padding: 60px 0;
-}
-
-.services h2, .connect-form h2 {
-  text-align: center;
-  font-size: 32px;
-  color: #E29A25;
-  font-weight: 700;
-  margin-bottom: 40px;
-}
-
-.container {
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.carousel-wrapper {
-  overflow: hidden;
-  position: relative;
-}
-
-.carousel-track {
-  display: flex;
-  transition: transform 0.7s ease-in-out;
-}
-
-.service-card {
-  flex: 0 0 31.33%; /* 3 cards visible with gap */
-  margin-right: 2%;
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  display: flex;
-  flex-direction: column;
-}
-
-.service-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.15);
-}
-
-.service-card .image {
-  height: 200px;
-  background-size: cover;
-  background-position: center;
-}
-
-.service-card .content {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1; /* Allows content to fill space */
-}
-
-.service-card h4 {
-  font-size: 18px;
-  color: #000000;
-  margin: 0 0 10px 0;
-}
-
-.service-card p {
-  font-size: 14px;
-  color: #444;
-  line-height: 1.6;
-  flex-grow: 1; /* Pushes button to bottom */
-  margin-bottom: 20px;
-}
-
-.btn-small {
-  text-decoration: none;
-  align-self: flex-start;
-  padding: 8px 16px;
-  font-size: 13px;
-  border-radius: 20px;
-  background-color: #E29A25;
-  color: white;
-  transition: background-color 0.3s ease;
-}
-
-.btn-small:hover {
-  background-color: #ffffff;
-  color: #E29A25;
-  border: 2px solid #E29A25;
-}
-
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  margin-top: 30px;
-  gap: 10px;
-}
-
-.carousel-dots .dot {
-  background: #ccc;
-}
-
-.carousel-dots .dot.active {
-  background: #E29A25;
-}
-
-/* Quick Connect Section */
-/* Add this to your CSS to control the container's width */
-.container-con {
-  width: 100%;
-  max-width: 870px; /* Adjust as needed */
-  margin: 0 auto;
-  padding: 0 20px; /* Adds space on the sides for smaller screens */
-  box-sizing: border-box;
-}
-
-.connect-section {
-  display: flex;
-  justify-content: center; /* Horizontally center the content */
-  align-items: center;   /* Vertically center the content */
-  padding: 60px 0;     /* Padding on top/bottom, none on sides */
-  background-image: url('images/aluminium.png');
-  background-size: cover; /* Changed back to cover for a full-bleed background */
-  background-position: center;
-  min-height: 700px;
-
-  /* --- KEY CHANGES --- */
-  /* margin property removed */
-  /* border-radius property removed */
-}
-
-.connect-form {
-  flex: 0 1 500px; /* Set a max-width for the form */
-  background-color: #f8f9fa;
-  border-radius: 24px;
-  padding: 40px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-/* All other styles for form inputs, buttons, etc. remain the same */
-
-.connect-form input,
-.connect-form select,
-.connect-form textarea {
-  width: 100%;
-  padding: 15px;
-  margin-bottom: 20px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  background-color: #fff;
-  color: #333;
-  font-size: 16px;
-  box-sizing: border-box;
-}
-
-.connect-form button {
-  width: 100%;
-  background-color: #E29A25;
-  color: white;
-  border: none;
-  padding: 15px;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.connect-form button:hover {
-  background-color: #ffffff;
-  color: #E29A25;
-  border: 2px solid #E29A25;
-
-
-/* --- Responsive Tablet Styles --- */
-@media (max-width: 1024px) {
-  .caption-container {
-    max-width: 65%;
-  }
-
-  .service-card {
-    flex-basis: 48%; /* 2 cards per view */
-    margin-right: 2%;
-  }
-}
-
-/* --- Responsive Mobile Styles --- */
-@media (max-width: 768px) {
-  .hero-slider {
-    height: 60vh; /* Adjust height for mobile */
-  }
-
-  .caption-container {
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 100%;
+.wcu-content-wrapper {
+    transform: rotate(-45deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-  }
-
-  .sub-caption {
-    max-width: 100%;
-  }
-
-  .slider-dots {
-      bottom: 15px;
-  }
-
-  .stats {
-    padding: 40px 15px;
-    gap: 15px;
-  }
-
-  .services, .connect-section {
-      padding: 40px 0;
-  }
-
-  .service-card {
-    flex-basis: 100%; /* 1 card per view */
-    margin-right: 15px;
-  }
-
-  .carousel-wrapper {
-      padding: 0 15px; /* Add padding to see the side card peeking */
-  }
-
-  .connect-section {
-    flex-direction: column-reverse; /* Form first on mobile */
-    gap: 30px;
-  }
-
-  .connect-form {
-    padding: 30px 20px;
-  }
 }
 
-/*----------------------------------------8-----------------*/
+.wcu-icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
 
+.wcu-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+.wcu-label {
+    font-size: 0.9rem;
+    margin: -8px 0 0 0;
+}
+
+/* --- Responsive for Diamond Design --- */
+@media (max-width: 992px) {
+    .wcu-feature-item {
+        width: 180px;
+        height: 180px;
+        margin: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .wcu-title {
+        font-size: 2rem;
+    }
+
+    .wcu-features-grid {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .wcu-feature-item {
+        width: 110px;
+        height: 110px;
+        margin: 14px 14px;
+    }
+
+    .wcu-value {
+        font-size: 1.8rem;
+    }
+
+    .wcu-label {
+        font-size: 0.5rem;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+
+/* =============================================
+   "Why Choose Us" Section - Implementation 2 (Parallelograms)
+   NOTE: This is a second, conflicting implementation.
+   ============================================= */
 #wcu-section {
     width: 100%;
     padding: 60px 20px;
     box-sizing: border-box;
     text-align: center;
-    background-color: #fdfaf3; /* Light cream background from image */
-    overflow: hidden; /* Prevents skewed elements from showing scrollbars */
+    background-color: #fdfaf3;
+    overflow: hidden;
 }
 
 .wcu-title {
-    color: #d18c2c; /* Title color from image */
+    color: #d18c2c;
     font-size: 2.5rem;
     font-weight: bold;
     margin-bottom: 40px;
@@ -530,7 +261,6 @@
     max-width: 1200px;
     margin: 0 auto;
     min-height: 250px;
-    /* Placeholder background image */
     background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070');
     background-size: cover;
     background-position: center center;
@@ -538,42 +268,46 @@
 }
 
 .wcu-item-wrapper {
-    flex: 1; /* Each item takes equal space */
-    transform: skewX(-20deg); /* Skew the container to create the parallelogram shape */
+    flex: 1;
+    transform: skewX(-20deg);
     transition: background-color 0.4s ease, opacity 0.6s ease, transform 0.6s ease;
     cursor: pointer;
-    overflow: hidden; /* Hide the parts of the content that overflow due to skewing */
-
-    /* Animation initial state */
+    overflow: hidden;
     opacity: 0;
     transform: translateY(30px) skewX(-20deg);
 }
 
-/* Add staggered animation delay to each item */
-#wcu-section.visible .wcu-item-wrapper:nth-child(1) { transition-delay: 0.1s; }
-#wcu-section.visible .wcu-item-wrapper:nth-child(2) { transition-delay: 0.2s; }
-#wcu-section.visible .wcu-item-wrapper:nth-child(3) { transition-delay: 0.3s; }
-#wcu-section.visible .wcu-item-wrapper:nth-child(4) { transition-delay: 0.4s; }
+#wcu-section.visible .wcu-item-wrapper:nth-child(1) {
+    transition-delay: 0.1s;
+}
 
+#wcu-section.visible .wcu-item-wrapper:nth-child(2) {
+    transition-delay: 0.2s;
+}
 
-/* Animation final state */
+#wcu-section.visible .wcu-item-wrapper:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+#wce-section.visible .wcu-item-wrapper:nth-child(4) {
+    transition-delay: 0.4s;
+}
+
 #wcu-section.visible .wcu-item-wrapper {
     opacity: 1;
     transform: translateY(0) skewX(-20deg);
 }
 
-
-/* Alternating background colors from the image */
 .wcu-item-wrapper:nth-child(odd) {
-    background-color: rgba(200, 131, 27, 0.85); /* Darker gold overlay */
+    background-color: rgba(200, 131, 27, 0.85);
 }
 
 .wcu-item-wrapper:nth-child(even) {
-    background-color: rgba(232, 182, 107, 0.85); /* Lighter gold overlay */
+    background-color: rgba(232, 182, 107, 0.85);
 }
 
 .wcu-item-wrapper:hover {
-    background-color: rgba(0, 0, 0, 0.4); /* Darken overlay on hover */
+    background-color: rgba(0, 0, 0, 0.4);
 }
 
 .wcu-content {
@@ -584,7 +318,7 @@
     color: white;
     height: 100%;
     padding: 20px;
-    transform: skewX(20deg); /* Un-skew the content */
+    transform: skewX(20deg);
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -603,32 +337,26 @@
 }
 
 .wcu-label {
-    font-size: 1rem;
     font-weight: 300;
     margin-top: 5px;
 }
 
-
-/* ======================================= */
-/* ============ Media Queries ============ */
-/* ======================================= */
-
+/* --- Responsive for Parallelogram Design --- */
 @media (max-width: 768px) {
     .wcu-title {
         font-size: 2rem;
     }
 
     .wcu-container {
-        flex-direction: column; /* Stack items vertically */
+        flex-direction: column;
     }
 
     .wcu-item-wrapper {
         width: 100%;
-        transform: skewX(0); /* Remove skew on mobile */
+        transform: skewX(0);
         border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    /* Reset animation transforms for vertical layout */
     #wcu-section.visible .wcu-item-wrapper {
         transform: translateY(0) skewX(0);
     }
@@ -636,9 +364,304 @@
     .wcu-item-wrapper:last-child {
         border-bottom: none;
     }
-    
+
     .wcu-content {
-        transform: skewX(0); /* Remove un-skew from content */
+        transform: skewX(0);
         min-height: 180px;
+    }
+}
+
+
+/* =============================================
+   Stats Section
+   ============================================= */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 60px 20px;
+    flex-wrap: wrap;
+    background-color: #f8f9fa;
+    margin-top: -76px;
+}
+
+.stat-box {
+    flex: 1 1 300px;
+    max-width: 350px;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: left;
+    color: #ffffff;
+    background: #E29A25;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    background-color: #ffffff;
+    color: #E29A25;
+    border: 2px solid #E29A25;
+}
+
+.stat-box .counter {
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.plus-sign {
+    font-size: 2rem;
+    font-weight: bold;
+    vertical-align: super;
+    margin-left: 2px;
+}
+
+.stat-box h4 {
+    font-size: 18px;
+    margin: 10px 0 10px;
+    font-weight: 600;
+}
+
+.stat-box p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+
+/* =============================================
+   Services Section
+   ============================================= */
+.services {
+    padding: 60px 0;
+}
+
+.services h2,
+.connect-form h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #E29A25;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.carousel-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.7s ease-in-out;
+}
+
+.service-card {
+    flex: 0 0 31.33%;
+    margin-right: 2%;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.15);
+}
+
+.service-card .image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.service-card .content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.service-card h4 {
+    font-size: 18px;
+    color: #000000;
+    margin: 0 0 10px 0;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: 20px;
+}
+
+.btn-small {
+    text-decoration: none;
+    align-self: flex-start;
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 20px;
+    background-color: #E29A25;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+.btn-small:hover {
+    background-color: #ffffff;
+    color: #E29A25;
+    border: 2px solid #E29A25;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    gap: 10px;
+}
+
+.carousel-dots .dot {
+    background: #ccc;
+}
+
+.carousel-dots .dot.active {
+    background: #E29A25;
+}
+
+
+/* =============================================
+   Quick Connect Section
+   ============================================= */
+.container-con {
+    width: 100%;
+    max-width: 870px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.connect-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 0;
+    background-image: url('images/aluminium.png');
+    background-size: cover;
+    background-position: center;
+    min-height: 700px;
+}
+
+.connect-form {
+    flex: 0 1 500px;
+    background-color: #f8f9fa;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.connect-form input,
+.connect-form select,
+.connect-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #333;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.connect-form button {
+    width: 100%;
+    background-color: #E29A25;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.connect-form button:hover {
+    background-color: #ffffff;
+    color: #E29A25;
+    border: 2px solid #E29A25;
+}
+
+
+/* =============================================
+   General Responsive Styles
+   ============================================= */
+@media (max-width: 1024px) {
+    .caption-container {
+        max-width: 65%;
+    }
+
+    .service-card {
+        flex-basis: 48%;
+        margin-right: 2%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-slider {
+        height: 60vh;
+    }
+
+    .caption-container {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .sub-caption {
+        max-width: 100%;
+    }
+
+    .slider-dots {
+        bottom: 15px;
+    }
+
+    .stats {
+        padding: 40px 15px;
+        gap: 15px;
+    }
+
+    .services,
+    .connect-section {
+        padding: 40px 0;
+    }
+
+    .service-card {
+        flex-basis: 100%;
+        margin-right: 15px;
+    }
+
+    .carousel-wrapper {
+        padding: 0 15px;
+    }
+
+    .connect-section {
+        flex-direction: column-reverse;
+        gap: 30px;
+    }
+
+    .connect-form {
+        padding: 30px 20px;
     }
 }
