@@ -62,16 +62,15 @@ a {
 
 
 /* Main Content Container */
-#main-content {
-    width: 100%;
-    overflow-x: hidden; /* Prevents horizontal scroll */
-}
 
 /* General Section Styling */
 .product-grid-section {
     padding: 60px 20px;
+   background: linear-gradient(to bottom, #ffffff 50%, #E29A25 50%);
 }
-
+.product-grid-section-2 {
+    padding: 60px 20px;
+}
 .container {
     max-width: 1200px;
     margin: 0 auto;

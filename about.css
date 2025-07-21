@@ -144,7 +144,7 @@ body {
     border-radius: 12px;
     text-align: left;
     color: #ffffff;
-    background: #EEC481;
+    background: #E29A25;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -186,7 +186,7 @@ body {
 
 .offer-section h2 {
     font-size: 2.2rem;
-    color: #EEC481;
+    color: #E29A25;
     margin-bottom: 15px;
 }
 
@@ -210,7 +210,7 @@ body {
     max-width: 280px;
     padding: 30px;
     border-radius: 8px;
-    border: 2px solid #EEC481;
+    border: 2px solid #E29A25;
     display: flex;
     align-items: center;
     gap: 20px;
@@ -222,7 +222,7 @@ body {
 }
 
 .offer-card-icon {
-    background: #EEC481;
+    background: #E29A25;
     color: #feffff;
     width: 50px;
     height: 50px;

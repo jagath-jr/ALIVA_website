@@ -325,3 +325,38 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+
+/*----------------------------why choose us section--------------------*/
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // Select all the feature items to be animated
+    const featureItems = document.querySelectorAll('.wcu-feature-item');
+
+    // Configuration for the Intersection Observer
+    const observerOptions = {
+        root: null, // observes intersections relative to the viewport
+        rootMargin: '0px',
+        threshold: 0.3 // Trigger when 30% of the item is visible
+    };
+
+    // Create the observer
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            // If the item is intersecting (visible)
+            if (entry.isIntersecting) {
+                // Add the 'visible' class to trigger the CSS animation
+                entry.target.classList.add('visible');
+                // Stop observing the item once it has become visible
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Attach the observer to each feature item
+    featureItems.forEach(item => {
+        observer.observe(item);
+    });
+
+});
