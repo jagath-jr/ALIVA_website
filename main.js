@@ -67,115 +67,101 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /**
-   * Hero Slider
-   */
-  const slides = document.querySelectorAll('.hero-slider .slide');
-  const dots = document.querySelectorAll('.hero-slider .dot');
-  if (slides.length > 0) {
-    let currentSlide = 0;
-    const slideInterval = 6000; // 6 seconds per slide
+ * Hero Slider with Manual Controls
+ */
+const heroSlider = document.querySelector('.hero-slider');
+if (heroSlider) {
+  const slides = heroSlider.querySelectorAll('.slide');
+  const dotsContainer = heroSlider.querySelector('.dots');
+  let currentSlide = 0;
+  let slideInterval;
 
-    function showSlide(index) {
-      slides.forEach((slide, i) => {
-        slide.classList.remove('active');
-        if (dots[i]) dots[i].classList.remove('active');
-      });
-      slides[index].classList.add('active');
-      if (dots[index]) dots[index].classList.add('active');
-    }
+  // Create navigation buttons
+  const navButtons = `
+    <button class="slider-prev" aria-label="Previous slide">‹</button>
+    <button class="slider-next" aria-label="Next slide">›</button>
+  `;
+  heroSlider.insertAdjacentHTML('beforeend', navButtons);
 
-    function nextSlide() {
-      currentSlide = (currentSlide + 1) % slides.length;
-      showSlide(currentSlide);
-    }
-
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        currentSlide = parseInt(dot.dataset.index);
-        showSlide(currentSlide);
-      });
+  // Initialize dots if they don't exist
+  if (!dotsContainer) {
+    const dotsWrapper = document.createElement('div');
+    dotsWrapper.className = 'dots';
+    heroSlider.appendChild(dotsWrapper);
+    
+    slides.forEach((_, index) => {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.dataset.index = index;
+      dotsWrapper.appendChild(dot);
     });
-
-    setInterval(nextSlide, slideInterval);
-    showSlide(0); // Initialize first slide
   }
 
-  /**
-   * Services Carousel (Infinite Scroll)
-   */
-  const carouselTrack = document.querySelector('.carousel-track');
-  if (carouselTrack) {
-    const originalCards = Array.from(carouselTrack.children);
-    const totalOriginalCards = originalCards.length;
-    const dotsContainer = document.querySelector('.carousel-dots');
-    let currentIndex = 0;
-    let autoPlayInterval;
+  const dots = heroSlider.querySelectorAll('.dot');
 
-    // Clone cards for infinite loop effect
-    originalCards.forEach(card => {
-      const clone = card.cloneNode(true);
-      carouselTrack.appendChild(clone);
-    });
+  function showSlide(index) {
+    // Wrap around if at ends
+    if (index >= slides.length) currentSlide = 0;
+    if (index < 0) currentSlide = slides.length - 1;
+    
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    slides[currentSlide].classList.add('active');
+    if (dots[currentSlide]) dots[currentSlide].classList.add('active');
+  }
 
-    // Create dots
-    for(let i = 0; i < totalOriginalCards; i++) {
-        const dot = document.createElement('span');
-        dot.classList.add('dot');
-        dot.dataset.index = i;
-        dotsContainer.appendChild(dot);
-    }
-    const carouselDots = dotsContainer.querySelectorAll('.dot');
+  function nextSlide() {
+    currentSlide++;
+    showSlide(currentSlide);
+  }
 
+  function prevSlide() {
+    currentSlide--;
+    showSlide(currentSlide);
+  }
 
-    const updateCarousel = (animate = true) => {
-      const cardWidth = carouselTrack.querySelector('.service-card').offsetWidth;
-      const marginRight = parseInt(window.getComputedStyle(carouselTrack.querySelector('.service-card')).marginRight);
-      const totalWidth = cardWidth + marginRight;
+  function startAutoplay() {
+    stopAutoplay();
+    slideInterval = setInterval(nextSlide, 6000);
+  }
 
-      carouselTrack.style.transition = animate ? 'transform 0.7s ease-in-out' : 'none';
-      carouselTrack.style.transform = `translateX(-${currentIndex * totalWidth}px)`;
+  function stopAutoplay() {
+    clearInterval(slideInterval);
+  }
 
-      // Update active dot
-      carouselDots.forEach(d => d.classList.remove('active'));
-      carouselDots[currentIndex % totalOriginalCards].classList.add('active');
-    };
-
-    const handleNext = () => {
-      currentIndex++;
-      updateCarousel();
-
-      if (currentIndex === totalOriginalCards) {
-        setTimeout(() => {
-          currentIndex = 0;
-          updateCarousel(false);
-        }, 700);
-      }
-    };
-
-    const startAutoplay = () => {
-        autoPlayInterval = setInterval(handleNext, 3000);
-    };
-
-    const stopAutoplay = () => {
-        clearInterval(autoPlayInterval);
-    };
-
-    carouselTrack.addEventListener('mouseenter', stopAutoplay);
-    carouselTrack.addEventListener('mouseleave', startAutoplay);
-
-    dotsContainer.addEventListener('click', e => {
-        if(e.target.classList.contains('dot')) {
-            currentIndex = parseInt(e.target.dataset.index);
-            updateCarousel();
-        }
-    });
-
-    // Initialize
-    updateCarousel(false);
+  // Manual controls
+  heroSlider.querySelector('.slider-next').addEventListener('click', () => {
+    stopAutoplay();
+    nextSlide();
     startAutoplay();
+  });
 
-    window.addEventListener('resize', () => updateCarousel(false));
-  }
+  heroSlider.querySelector('.slider-prev').addEventListener('click', () => {
+    stopAutoplay();
+    prevSlide();
+    startAutoplay();
+  });
+
+  // Dot navigation
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      stopAutoplay();
+      currentSlide = parseInt(dot.dataset.index);
+      showSlide(currentSlide);
+      startAutoplay();
+    });
+  });
+
+  // Pause on hover
+  heroSlider.addEventListener('mouseenter', stopAutoplay);
+  heroSlider.addEventListener('mouseleave', startAutoplay);
+
+  // Initialize
+  showSlide(0);
+  startAutoplay();
+}
+  
 });
 
 
@@ -363,3 +349,145 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 //---------------------------------
+document.addEventListener("DOMContentLoaded", function() {
+  const initServicesCarousel = () => {
+    const carouselWrapper = document.querySelector('.services .carousel-wrapper');
+    if (!carouselWrapper) return;
+
+    const carouselTrack = carouselWrapper.querySelector('.carousel-track');
+    const dotsContainer = carouselWrapper.querySelector('.carousel-dots');
+    const serviceCards = carouselTrack.querySelectorAll('.service-card');
+    
+    if (!carouselTrack || serviceCards.length === 0) return;
+
+    // Variables
+    let currentIndex = 0;
+    let autoPlayInterval;
+    const cardCount = serviceCards.length;
+    const cardWidth = serviceCards[0].offsetWidth;
+    const cardMargin = parseInt(window.getComputedStyle(serviceCards[0]).marginRight) || 0;
+    const cardTotalWidth = cardWidth + cardMargin;
+
+    // Clone cards for seamless looping
+    const firstCard = serviceCards[0].cloneNode(true);
+    const secondCard = serviceCards[1].cloneNode(true);
+    carouselTrack.appendChild(firstCard);
+    carouselTrack.appendChild(secondCard);
+
+    // Create dots
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < cardCount; i++) {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      dot.dataset.index = i;
+      dotsContainer.appendChild(dot);
+    }
+
+    // Create navigation buttons
+    const navHTML = `
+      <button class="carousel-prev" aria-label="Previous slide">‹</button>
+      <button class="carousel-next" aria-label="Next slide">›</button>
+    `;
+    carouselWrapper.insertAdjacentHTML('beforeend', navHTML);
+
+    // Update carousel position
+    const updateCarousel = (animate = true) => {
+      carouselTrack.style.transition = animate ? `transform ${animate === 'fast' ? 0.3 : 0.5}s ease` : 'none';
+      carouselTrack.style.transform = `translateX(-${currentIndex * cardTotalWidth}px)`;
+
+      // Update active dot
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === (currentIndex % cardCount));
+      });
+    };
+
+    // Next slide function
+    const nextSlide = () => {
+      currentIndex++;
+      updateCarousel();
+      
+      // If we've reached the cloned cards, instantly reset without animation
+      if (currentIndex >= cardCount) {
+        setTimeout(() => {
+          currentIndex = 0;
+          updateCarousel(false); // No animation for instant reset
+        }, 500); // Match this with your transition duration
+      }
+    };
+
+    // Previous slide function
+    const prevSlide = () => {
+      if (currentIndex <= 0) {
+        // Jump to cloned cards at the end (hidden from view)
+        currentIndex = cardCount;
+        updateCarousel(false); // No animation
+        
+        // Then animate back to last real card
+        setTimeout(() => {
+          currentIndex = cardCount - 1;
+          updateCarousel('fast'); // Faster transition for this special case
+        }, 10);
+      } else {
+        currentIndex--;
+        updateCarousel();
+      }
+    };
+
+    // Start autoplay
+    const startAutoplay = () => {
+      stopAutoplay();
+      autoPlayInterval = setInterval(nextSlide, 3000);
+    };
+
+    // Stop autoplay
+    const stopAutoplay = () => {
+      if (autoPlayInterval) {
+        clearInterval(autoPlayInterval);
+      }
+    };
+
+    // Event listeners
+    carouselWrapper.querySelector('.carousel-next').addEventListener('click', () => {
+      stopAutoplay();
+      nextSlide();
+      startAutoplay();
+    });
+
+    carouselWrapper.querySelector('.carousel-prev').addEventListener('click', () => {
+      stopAutoplay();
+      prevSlide();
+      startAutoplay();
+    });
+
+    dotsContainer.addEventListener('click', (e) => {
+      if (e.target.classList.contains('dot')) {
+        stopAutoplay();
+        currentIndex = parseInt(e.target.dataset.index);
+        updateCarousel();
+        startAutoplay();
+      }
+    });
+
+    // Pause on hover
+    carouselWrapper.addEventListener('mouseenter', stopAutoplay);
+    carouselWrapper.addEventListener('mouseleave', startAutoplay);
+
+    // Handle window resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        stopAutoplay();
+        updateCarousel(false);
+        startAutoplay();
+      }, 100);
+    });
+
+    // Initialize
+    updateCarousel(false);
+    startAutoplay();
+  };
+
+  initServicesCarousel();
+});
