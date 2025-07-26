@@ -6,6 +6,12 @@ body {
   margin: 0;
   padding-top: 93px; /* Adjusted to prevent content from hiding behind fixed header */
 }
+a {
+  text-decoration: none;
+}
+a {
+      color: rgb(255, 255, 255); /* Applies to all links */
+    }
 
 /* Header & Navbar */
 #headerWrapper {
