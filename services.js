@@ -8,6 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { category: 'heavy-vehicle', imgSrc: 'Our service images/Our product Img/Forklift.webp', title: 'Forklift', description: 'Versatile forklifts for material handling, loading, and warehouse operations' },
         { category: 'excavators', imgSrc: 'Our service images/Our product Img/Excavators.webp', title: 'Excavators', description: 'Powerful excavators for digging, trenching, and heavy-duty earthworks' },
         { category: 'excavators', imgSrc: 'Our service images/Our product Img/Excavator.webp', title: 'Hitachi Excavator', description: 'From digging to backfilling — reliable earthworks for all types of construction projects.' },
+         { category: 'excavators', imgSrc: 'Our service images/Our product Img/Black Sand.webp', title: 'Black Sand', description: 'Washed black sand suitable for backfilling paving, and landscaping projects' },
+        { category: 'excavators', imgSrc: 'Our service images/Our product Img/White Sand.webp', title: 'White Sand', description: 'High-quality white sand for smooth plastering and decorative use in construction' },
+        { category: 'excavators', imgSrc: 'Our service images/Our product Img/Red Dune Sand.webp', title: 'Red Dune Sand', description: 'Natural red dune sand ideal for backfilling, landscaping and groundwork.' },
+        { category: 'excavators', imgSrc: 'Our service images/Our product Img/Crushed Aggregates.webp', title: 'Crushed Aggregates', description: 'Durable crushed aggregate ideal for road base, construction and concrete works' },
+        { category: 'excavators', imgSrc: 'Our service images/Our product Img/BackFilling Sand.webp', title: 'BackFilling Sand', description: 'Clean, compactable sand ideal for backfilling foundations trenches, and site leveling' },
         { category: 'water-tanker', imgSrc: 'Our service images/Our product Img/salt_water_tanker.webp', title: 'Salt Water Tanker', description: 'Non - Drinking Water. Reliable salt water supply for construction, cooling, and industrial use.' },
         { category: 'water-tanker', imgSrc: 'Our service images/Our product Img/sweet_water_tanker.webp', title: 'Sweet Water Tanker', description: 'Drinking Water. Fresh potable water delivered on time perfect for camps, sites, and emergency needs.' },
         { category: 'water-tanker', imgSrc: 'Our service images/Our product Img/diesel_Tanker.webp', title: 'Drainage Water Tanker', description: 'Drainage Water. Efficient drainage water removal for construction sites and industrial areas.' },
@@ -16,12 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/Mobile Lighting Tower.webp', title: 'Mobile Lighting Tower', description: 'Equipped with multiple high-intensity lights, often LEDs, mounted on a telescopic' },
         { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/Dewatering Pumps.webp', title: 'Dewatering Pumps', description: 'Specialized pumps used in construction to remove unwanted water from excavations.' },
         { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/Rotary Screw Air.webp', title: 'Rotary Screw Air', description: 'Designed for continuous, reliable operation in various industrial applications.' },
-        { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/Scaffolding.webp', title: 'Scaffolding', description: 'Large-scale construction scaffolding system' },
-        { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/Black Sand.webp', title: 'Black Sand', description: 'Washed black sand suitable for backfilling paving, and landscaping projects' },
-        { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/White Sand.webp', title: 'White Sand', description: 'High-quality white sand for smooth plastering and decorative use in construction' },
-        { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/Red Dune Sand.webp', title: 'Red Dune Sand', description: 'Natural red dune sand ideal for backfilling, landscaping and groundwork.' },
-        { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/Crushed Aggregates.webp', title: 'Crushed Aggregates', description: 'Durable crushed aggregate ideal for road base, construction and concrete works' },
-        { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/BackFilling Sand.webp', title: 'BackFilling Sand', description: 'Clean, compactable sand ideal for backfilling foundations trenches, and site leveling' }
+        { category: 'other-equipment', imgSrc: 'Our service images/Our product Img/Scaffolding.webp', title: 'Scaffolding', description: 'Large-scale construction scaffolding system' }
+       
     ];
 
     const filterLinks = document.querySelectorAll('.filter-link');
