@@ -6,7 +6,7 @@
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
+    font-family:  'Inter', sans-serif;
     line-height: 1.6;
     color: #333;
     background-color: #f4f4f4;
@@ -17,7 +17,7 @@ body {
     background-image: url('images/HOME_IMG_BG_section_2.webp');
     background-size: cover;
     background-position: center;
-    height: 400px;
+    height: 25rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -175,6 +175,7 @@ body {
     font-size: 0.95rem;
     line-height: 1.6;
     opacity: 0.9;
+    text-align:justify;
 }
 
 /* What We Offer Section */
@@ -194,6 +195,7 @@ body {
     color: #555;
     max-width: 600px;
     margin: 0 auto 40px;
+    text-align:justify;
 }
 
 .offer-cards {

@@ -1,10 +1,14 @@
 /* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
   font-family: 'Inter', sans-serif;
   color: #333;
   line-height: 1.6;
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 a {
@@ -15,22 +19,29 @@ a {
   background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('Our service images/services_Bg image.webp');
   background-size: cover;
   background-position: center;
-  height: 400px;
+  height: 25rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  text-align: center;
   color: white;
 }
+.banner {
+    
+    width: 100%;
+    padding: 25px 20px;
+    text-align: center;
+}
 .banner h2 {
+  color: white;
   font-family: 'Poppins', sans-serif;
   font-size: 3rem;
   font-weight: 600;
 }
 .banner p {
+  color: #e0e0e0;
   font-size: 1.2rem;
-  max-width: 800px;
-  margin: 10px auto 0;
+ 
+  margin: 10px ;
 }
 .content-section {
   padding: 60px 20px;
