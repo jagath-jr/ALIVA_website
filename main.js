@@ -221,96 +221,144 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /*-------------------------------------*/
 
-
-
-
-
-document.addEventListener("DOMContentLoaded", () => {
-    // Select all cards that should have the fade-in animation
-    const animatedCards = document.querySelectorAll('.service-card, .product-card');
-
-    // Add the initial animation class to hide them
-    animatedCards.forEach(card => {
-        card.classList.add('fade-in');
-    });
-
-    /**
-     * Intersection Observer to add 'is-visible' class when an element enters the viewport.
-     * This triggers the fade-in animation defined in the CSS.
-     */
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            // If the element is in view
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                // Stop observing the element once it's visible to save resources
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        root: null, // observes intersections relative to the viewport
-        threshold: 0.1 // triggers when 10% of the element is visible
-    });
-
-    // Start observing each card
-    animatedCards.forEach(card => {
-        observer.observe(card);
-    });
-});
-
-
-
-/*------------------------------------------*/
 /*------------------------------------------*/
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function() {
+  const carouselWrapper = document.querySelector('.services .carousel-wrapper');
+  const carousel = document.querySelector('.services .carousel-track');
+  const prevBtn = document.querySelector('.services .carousel-prev');
+  const nextBtn = document.querySelector('.services .carousel-next');
+  const cards = document.querySelectorAll('.services .service-card');
+  const dotsContainer = document.querySelector('.carousel-dots-container');
+  
+  if (!carousel || !carouselWrapper) return;
+
+  // Only activate for mobile view
+  if (window.innerWidth > 767) {
+    if (prevBtn) prevBtn.style.display = 'none';
+    if (nextBtn) nextBtn.style.display = 'none';
+    if (dotsContainer) dotsContainer.style.display = 'none';
+    return;
+  }
+
+  let currentIndex = 0;
+  let autoScrollInterval;
+  const cardWidth = cards[0].offsetWidth;
+  const totalCards = cards.length;
+
+  // Create dots
+  function createDots() {
+    if (!dotsContainer) return;
     
-    // --- Card Fade-In Animation Logic ---
-    const animatedCards = document.querySelectorAll('.service-card, .product-card');
-
-    if (animatedCards.length > 0) {
-        animatedCards.forEach(card => {
-            card.classList.add('fade-in');
-        });
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-
-        animatedCards.forEach(card => {
-            observer.observe(card);
-        });
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < totalCards; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('carousel-dot');
+      if (i === currentIndex) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        goToCard(i);
+        resetAutoScroll();
+      });
+      dotsContainer.appendChild(dot);
     }
+  }
 
-    // --- Scroll to Top Button Logic ---
-    const scrollTopBtn = document.getElementById('scrollTopBtn');
+  // Update dots
+  function updateDots(index) {
+    const dots = document.querySelectorAll('.carousel-dot');
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+  }
 
-    if (scrollTopBtn) {
-        // Show or hide the button based on scroll position
-        window.onscroll = () => {
-            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
-            }
-        };
+  // Scroll to specific card
+  function goToCard(index) {
+    currentIndex = (index + totalCards) % totalCards;
+    carousel.scrollTo({
+      left: currentIndex * cardWidth,
+      behavior: 'smooth'
+    });
+    updateDots(currentIndex);
+  }
 
-        // Scroll smoothly to the top when the button is clicked
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
+  // Next card
+  function nextCard() {
+    goToCard(currentIndex + 1);
+  }
+
+  // Previous card
+  function prevCard() {
+    goToCard(currentIndex - 1);
+  }
+
+  // Auto-scroll control
+  function startAutoScroll() {
+    autoScrollInterval = setInterval(() => {
+      nextCard();
+    }, 3000);
+  }
+
+  function resetAutoScroll() {
+    clearInterval(autoScrollInterval);
+    startAutoScroll();
+  }
+
+  // Event listeners
+  nextBtn.addEventListener('click', () => {
+    resetAutoScroll();
+    nextCard();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    resetAutoScroll();
+    prevCard();
+  });
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  carousel.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    clearInterval(autoScrollInterval);
+  }, {passive: true});
+
+  carousel.addEventListener('touchend', (e) => {
+    const touchEndX = e.changedTouches[0].clientX;
+    if (touchEndX < touchStartX - 50) nextCard();
+    if (touchEndX > touchStartX + 50) prevCard();
+    startAutoScroll();
+  }, {passive: true});
+
+  // Initialize
+  createDots();
+  startAutoScroll();
+
+  // Pause on hover
+  carouselWrapper.addEventListener('mouseenter', () => {
+    clearInterval(autoScrollInterval);
+  });
+
+  carouselWrapper.addEventListener('mouseleave', () => {
+    startAutoScroll();
+  });
+
+  // Handle window resize
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 767) {
+      clearInterval(autoScrollInterval);
+      if (prevBtn) prevBtn.style.display = 'none';
+      if (nextBtn) nextBtn.style.display = 'none';
+      if (dotsContainer) dotsContainer.style.display = 'none';
+    } else {
+      if (prevBtn) prevBtn.style.display = 'flex';
+      if (nextBtn) nextBtn.style.display = 'flex';
+      if (dotsContainer) dotsContainer.style.display = 'flex';
+      resetAutoScroll();
     }
+  });
 });
+
+/*------------------------------------------*/
+
 
 
 /*----------------------------why choose us section--------------------*/
@@ -349,145 +397,3 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 //---------------------------------
-document.addEventListener("DOMContentLoaded", function() {
-  const initServicesCarousel = () => {
-    const carouselWrapper = document.querySelector('.services .carousel-wrapper');
-    if (!carouselWrapper) return;
-
-    const carouselTrack = carouselWrapper.querySelector('.carousel-track');
-    const dotsContainer = carouselWrapper.querySelector('.carousel-dots');
-    const serviceCards = carouselTrack.querySelectorAll('.service-card');
-    
-    if (!carouselTrack || serviceCards.length === 0) return;
-
-    // Variables
-    let currentIndex = 0;
-    let autoPlayInterval;
-    const cardCount = serviceCards.length;
-    const cardWidth = serviceCards[0].offsetWidth;
-    const cardMargin = parseInt(window.getComputedStyle(serviceCards[0]).marginRight) || 0;
-    const cardTotalWidth = cardWidth + cardMargin;
-
-    // Clone cards for seamless looping
-    const firstCard = serviceCards[0].cloneNode(true);
-    const secondCard = serviceCards[1].cloneNode(true);
-    carouselTrack.appendChild(firstCard);
-    carouselTrack.appendChild(secondCard);
-
-    // Create dots
-    dotsContainer.innerHTML = '';
-    for (let i = 0; i < cardCount; i++) {
-      const dot = document.createElement('span');
-      dot.classList.add('dot');
-      dot.dataset.index = i;
-      dotsContainer.appendChild(dot);
-    }
-
-    // Create navigation buttons
-    const navHTML = `
-      <button class="carousel-prev" aria-label="Previous slide">‹</button>
-      <button class="carousel-next" aria-label="Next slide">›</button>
-    `;
-    carouselWrapper.insertAdjacentHTML('beforeend', navHTML);
-
-    // Update carousel position
-    const updateCarousel = (animate = true) => {
-      carouselTrack.style.transition = animate ? `transform ${animate === 'fast' ? 0.3 : 0.5}s ease` : 'none';
-      carouselTrack.style.transform = `translateX(-${currentIndex * cardTotalWidth}px)`;
-
-      // Update active dot
-      const dots = dotsContainer.querySelectorAll('.dot');
-      dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === (currentIndex % cardCount));
-      });
-    };
-
-    // Next slide function
-    const nextSlide = () => {
-      currentIndex++;
-      updateCarousel();
-      
-      // If we've reached the cloned cards, instantly reset without animation
-      if (currentIndex >= cardCount) {
-        setTimeout(() => {
-          currentIndex = 0;
-          updateCarousel(false); // No animation for instant reset
-        }, 500); // Match this with your transition duration
-      }
-    };
-
-    // Previous slide function
-    const prevSlide = () => {
-      if (currentIndex <= 0) {
-        // Jump to cloned cards at the end (hidden from view)
-        currentIndex = cardCount;
-        updateCarousel(false); // No animation
-        
-        // Then animate back to last real card
-        setTimeout(() => {
-          currentIndex = cardCount - 1;
-          updateCarousel('fast'); // Faster transition for this special case
-        }, 10);
-      } else {
-        currentIndex--;
-        updateCarousel();
-      }
-    };
-
-    // Start autoplay
-    const startAutoplay = () => {
-      stopAutoplay();
-      autoPlayInterval = setInterval(nextSlide, 3000);
-    };
-
-    // Stop autoplay
-    const stopAutoplay = () => {
-      if (autoPlayInterval) {
-        clearInterval(autoPlayInterval);
-      }
-    };
-
-    // Event listeners
-    carouselWrapper.querySelector('.carousel-next').addEventListener('click', () => {
-      stopAutoplay();
-      nextSlide();
-      startAutoplay();
-    });
-
-    carouselWrapper.querySelector('.carousel-prev').addEventListener('click', () => {
-      stopAutoplay();
-      prevSlide();
-      startAutoplay();
-    });
-
-    dotsContainer.addEventListener('click', (e) => {
-      if (e.target.classList.contains('dot')) {
-        stopAutoplay();
-        currentIndex = parseInt(e.target.dataset.index);
-        updateCarousel();
-        startAutoplay();
-      }
-    });
-
-    // Pause on hover
-    carouselWrapper.addEventListener('mouseenter', stopAutoplay);
-    carouselWrapper.addEventListener('mouseleave', startAutoplay);
-
-    // Handle window resize
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        stopAutoplay();
-        updateCarousel(false);
-        startAutoplay();
-      }, 100);
-    });
-
-    // Initialize
-    updateCarousel(false);
-    startAutoplay();
-  };
-
-  initServicesCarousel();
-});

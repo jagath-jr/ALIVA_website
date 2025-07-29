@@ -79,7 +79,7 @@ a {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
   border: 3px solid transparent;
-  height: 15rem;
+  height: 20rem;
   display: flex;
   flex-direction: column;
   cursor: pointer;
