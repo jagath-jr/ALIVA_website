@@ -178,27 +178,52 @@
   <!-- Dots will be added dynamically by JavaScript -->
 </div>
 </section>
-  <div class="connect-section">
-      <div class="container-con">
-          <div class="connect-form">
-              <h2>Quick Connect</h2>
-              <form>
-                  <input type="text" placeholder="Name" required />
-                  <input type="tel" placeholder="Phone No" required />
-                  <input type="email" placeholder="Email" required />
-                  <select required>
-                      <option value="" disabled selected>Choose Service</option>
-                      <option>Heavy Vehicles</option>
-                      <option>Excavation Equipments</option>
-                      <option>Water Tankers</option>
-                      <option>Other Equipments</option>
-                  </select>
-                  <textarea placeholder="Your Message" rows="5" required></textarea>
-                  <button type="submit">Call Request</button>
-              </form>
-          </div>
-      </div>
-  </div>
+  
+ <section class="form-section">
+        <div class="form-container">
+            <!-- Left side of the form, contains an image -->
+            <div class="form-left">
+                <!-- Using a placeholder image for reliability. Replace with your actual image URL. -->
+                <img src="Our service images\Our product Img\Forklift.webp" 
+                     alt="A forklift representing heavy vehicle rentals"
+                     onerror="this.onerror=null;this.src='https://placehold.co/600x800/cccccc/ffffff?text=Image+Not+Found';">
+            </div>
+            <!-- Right side of the form -->
+            <div class="form-right">
+                <form onsubmit="event.preventDefault(); alert('Form Submitted!');">
+                    <h2 class="form-heading">Contact Us</h2>
+
+                    <!-- Name and Phone inputs in a split group -->
+                    <div class="input-group split">
+                        <input type="text" placeholder="Name" required />
+                        <input type="tel" placeholder="Phone No" required />
+                    </div>
+
+                    <!-- Email and Services inputs in a single group -->
+                    <div class="input-group">
+                        <input type="email" placeholder="Email" required />
+                    </div>
+                    
+                    <div class="input-group">
+                         <select required>
+                            <option value="" disabled selected>Choose a service...</option>
+                            <option value="rentals">Heavy Vehicle Rentals</option>
+                            <option value="excavation">Excavation Equipments</option>
+                            <option value="tankers">Water Tankers</option>
+                        </select>
+                    </div>
+
+                    <!-- Message textarea -->
+                    <div class="input-group">
+                        <textarea placeholder="Your Message" required></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button class="submit-btn" type="submit">Submit</button>
+                </form>
+            </div>
+        </div>
+    </section>
 
   <div id="whatsapp">
     <a href="https://api.whatsapp.com/send?phone=+971500259933130&text=Hello! I would like to know more about your products." target="_blank" class="wtsapp"><i class="fab fa-whatsapp"></i></a>
