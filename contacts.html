@@ -16,7 +16,7 @@
   
 </head>
 <body>
-     <div id="headerWrapper">
+  <div id="headerWrapper">
     <header class="top-bar" id="topBar">
        <div class="contact">
     <i class="fas fa-phone icon"></i>
@@ -28,22 +28,22 @@
 </div>
     </header>
 
-    <div class="navbar" id="navbar">
-      <div class="logo">
-          <img src="ALIVA_LOGO.png" alt="Aliva Logo">
-      </div>
+    <nav class="navbar" id="navbar">
+      <a href="./index.html"><div class="logo">
+        <img src="ALIVA_LOGO.png" alt="Aliva Logo" />
+      </div></a>
       <div class="menu-icon" onclick="toggleMenu()">☰</div>
-
       <div class="nav-right" id="navMenu">
         <ul class="nav-links">
           <li><a href="./index.html">Home</a></li>
           <li><a href="./about.html">About us</a></li>
           <li><a href="./services.html">Our Services</a></li>
         </ul>
-       <button onclick="location.href='./contacts.html'" class="btn-outline">Contact us</button>
+        <button onclick="location.href='./contacts.html'" class="btn-outline">Contact us</button>
       </div>
-    </div>
+    </nav>
   </div>
+
   <section class="services-hero">
         <div class="banner" data-aos="fade-down" data-aos-delay="200">
             <h2>Contact Us</h2>
@@ -115,10 +115,11 @@
           <div class="input-group">
             <input type="email" placeholder="Email" required />
             <select required>
-              <option value="">Choose services</option>
-                      <option>Heavy Vehicle Rentals</option>
-                      <option>Excavation Equipments</option>
-                      <option>Water Tankers</option>
+              <option value="" disabled selected>Choose a service...</option>
+                            <option value="rentals"> Lifting & Material Handling </option>
+                            <option value="excavation">Personnel Access Equipment</option>
+                            <option value="tankers">General Site & Utility Equipment</option>
+                            <option>Specialized & Transport Equipment</option>
             </select>
           </div>
           <textarea placeholder="Your Message" rows="5" required></textarea>
