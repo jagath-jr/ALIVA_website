@@ -115,11 +115,15 @@ a {
   flex-direction: column;
   overflow: hidden;
   border: 1px solid #eee;
+  position: relative; /* Needed for absolute positioning inside */
 }
+
 .product-image {
   width: 100%;
-  height: 220px;
-  object-fit: cover;
+  height: 20rem;
+  object-fit: cover; /* Ensures full coverage while keeping aspect ratio */
+  object-position: center; /* Centers the focal point */
+  display: block; /* Removes extra space under the image */
 }
 .product-content {
   padding: 25px;
@@ -133,11 +137,20 @@ a {
   margin-bottom: 10px;
   color: #000;
 }
+.card-description1 {
+  font-size: 0.9rem;
+  color: #555;
+  flex-grow: 1;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
 .card-description {
   font-size: 0.9rem;
   color: #555;
   flex-grow: 1;
   margin-bottom: 15px;
+  text-align: justify;
 }
 .enquire-btn {
   display: inline-block;

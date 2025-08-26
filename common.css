@@ -156,6 +156,10 @@ a {
   line-height: 1.7;
   text-decoration: none;
   text-align:justify;
+  transition: color 0.3s ease;
+}
+.footer a:hover {
+  color: #D18F22;
 }
 
 .footer-column p {
@@ -173,7 +177,7 @@ a {
 }
 
 .footer ul li a:hover {
-  color: #fff;
+  color: #D18F22;
 }
 
 .footer-socials {
