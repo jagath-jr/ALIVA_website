@@ -187,38 +187,34 @@
             </div>
             <!-- Right side of the form -->
             <div class="form-right">
-                <form onsubmit="event.preventDefault(); alert('Form Submitted!');">
-                    <h2 class="form-heading">Contact Us</h2>
+               <form id="contact-form">
+        <h2 class="form-heading">Contact Us</h2>
 
-                    <!-- Name and Phone inputs in a split group -->
-                    <div class="input-group split">
-                        <input type="text" placeholder="Name" required />
-                        <input type="tel" placeholder="Phone No" required />
-                    </div>
+        <div class="input-group split">
+            <input type="text" name="user_name" placeholder="Name" required />
+            <input type="tel" name="user_phone" placeholder="Phone No" required />
+        </div>
 
-                    <!-- Email and Services inputs in a single group -->
-                    <div class="input-group">
-                        <input type="email" placeholder="Email" required />
-                    </div>
-                    
-                    <div class="input-group">
-                         <select required>
-                            <option value="" disabled selected>Choose a service...</option>
-                            <option value="rentals"> Lifting & Material Handling </option>
-                            <option value="tankers">General Site & Utility Equipment</option>
-                            <option>Specialized & Transport Equipment</option>
-                             <option value="excavation">Construction Equipment Rentals</option>
-                        </select>
-                    </div>
+        <div class="input-group">
+            <input type="email" name="user_email" placeholder="Email" required />
+        </div>
+        
+        <div class="input-group">
+             <select name="service_choice" required>
+                <option value="" disabled selected>Choose a service...</option>
+                <option value="rentals">Lifting & Material Handling</option>
+                <option value="tankers">General Site & Utility Equipment</option>
+                <option value="specialized">Specialized & Transport Equipment</option>
+                <option value="excavation">Construction Equipment Rentals</option>
+            </select>
+        </div>
 
-                    <!-- Message textarea -->
-                    <div class="input-group">
-                        <textarea placeholder="Your Message" required></textarea>
-                    </div>
+        <div class="input-group">
+            <textarea name="message" placeholder="Your Message" required></textarea>
+        </div>
 
-                    <!-- Submit Button -->
-                    <button class="submit-btn" type="submit">Submit</button>
-                </form>
+        <button class="submit-btn" type="submit">Submit</button>
+    </form>
             </div>
         </div>
     </section>
@@ -277,6 +273,35 @@
 
 
   <script src="main.js"></script>
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+      (function() {
+          // Initialize EmailJS with your Public Key
+          emailjs.init({
+            publicKey: "0EwQOFx36zZAxWKN5", // Get this from your EmailJS account
+          });
+      })();
+
+      // Add the event listener to the form
+      document.getElementById('contact-form').addEventListener('submit', function(event) {
+          event.preventDefault(); // Prevents the default form submission
+
+          // These IDs are from your EmailJS account
+          const serviceID = 'service_vu9dsme';
+          const templateID = 'template_o52sh37';
+
+          // Send the form data
+          emailjs.sendForm(serviceID, templateID, this)
+              .then(() => {
+                  alert('Message sent successfully!');
+                  document.getElementById('contact-form').reset(); // Clear the form
+              }, (err) => {
+                  alert('Failed to send message. Error: ' + JSON.stringify(err));
+              });
+      });
+    </script>
+
 </body>
 
 </html>

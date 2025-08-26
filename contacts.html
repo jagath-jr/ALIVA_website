@@ -106,25 +106,25 @@
       </div>
       <div class="form-right">
        
-        <form>
-           <h2 class="form-heading">Contact Form</h2>
-          <div class="input-group">
-            <input type="text" placeholder="Name" required />
-            <input type="tel" placeholder="Phone No" required />
-          </div>
-          <div class="input-group">
-            <input type="email" placeholder="Email" required />
-            <select required>
-              <option value="" disabled selected>Choose a service...</option>
-                            <option value="rentals"> Lifting & Material Handling </option>
-                            <option value="tankers">General Site & Utility Equipment</option>
-                            <option>Specialized & Transport Equipment</option>
-                            <option value="excavation">Construction Equipment Rentals</option>
+        <form id="contact-form">
+        <h2 class="form-heading">Contact Form</h2>
+        <div class="input-group">
+            <input type="text" name="user_name" placeholder="Name" required />
+            <input type="tel" name="user_phone" placeholder="Phone No" required />
+        </div>
+        <div class="input-group">
+            <input type="email" name="user_email" placeholder="Email" required />
+            <select name="service_choice" required>
+                <option value="" disabled selected>Choose a service...</option>
+                <option value="rentals">Lifting & Material Handling</option>
+                <option value="tankers">General Site & Utility Equipment</option>
+                <option value="specialized">Specialized & Transport Equipment</option>
+                <option value="excavation">Construction Equipment Rentals</option>
             </select>
-          </div>
-          <textarea placeholder="Your Message" rows="5" required></textarea>
-          <button class="submit-btn" type="submit">Submit</button>
-        </form>
+        </div>
+        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+        <button class="submit-btn" type="submit">Submit</button>
+    </form>
       </div>
     </div>
   </section>
@@ -186,5 +186,30 @@
     once: true,
   });
 </script>
+<script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="text/javascript">
+        // Initialize EmailJS with your Public Key from your EmailJS account
+        emailjs.init({
+            publicKey: "0EwQOFx36zZAxWKN5",
+        });
+
+        // Add the event listener to the form
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // This stops the page from reloading
+
+            const serviceID = 'service_vu9dsme';   // Get from Email Services
+            const templateID = 'template_o52sh37';  // Get from Email Templates
+
+            // send the form data
+            emailjs.sendForm(serviceID, templateID, this)
+                .then(() => {
+                    alert('Form submitted successfully!');
+                    document.getElementById('contact-form').reset(); // Optional: clears the form after sending
+                }, (err) => {
+                    alert('An error occurred. Please try again. \n' + JSON.stringify(err));
+                });
+        });
+    </script>
 </body>
 </html>
