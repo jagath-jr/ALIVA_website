@@ -819,7 +819,7 @@
     }
 
     .service-card {
-        flex-basis: 48%;
+        flex-basis: 100%;
         margin-right: 2%;
     }
 }
